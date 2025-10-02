@@ -57,3 +57,13 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Development
+bandit-report.json
+safety-report.json
+.coverage
+htmlcov/
+.pytest_cache/
+
+# GitHub Actions artifacts
+.github/workflows/artifacts/

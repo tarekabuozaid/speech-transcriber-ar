@@ -1,10 +1,15 @@
-# Speech Transcriber & Translator | محول الكلام إلى نص ومترجم
+# 🎤 Speech Transcriber & Translator | محول الكلام إلى نص ومترجم
+
+[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/tarekabuozaid/speech-transcriber-ar.svg)](https://github.com/tarekabuozaid/speech-transcriber-ar)
+[![GitHub Issues](https://img.shields.io/github/issues/tarekabuozaid/speech-transcriber-ar.svg)](https://github.com/tarekabuozaid/speech-transcriber-ar/issues)
 
 A powerful Python tool for real-time speech transcription and translation to Arabic using OpenAI's Whisper model and Google Translate.
 
 أداة Python قوية لتحويل الكلام إلى نص وترجمته للعربية في الوقت الفعلي باستخدام نموذج Whisper من OpenAI وترجمة Google.
 
-## Features | المميزات
+## ✨ Features | المميزات
 
 - 🎤 **Real-time Speech Recognition**: Convert speech to text using Whisper
 - 🌍 **Multi-language Support**: Automatically detects language and translates to Arabic
@@ -12,6 +17,7 @@ A powerful Python tool for real-time speech transcription and translation to Ara
 - ⚡ **Fast Processing**: Uses optimized faster-whisper for speed
 - 🔄 **Streaming Mode**: Continuous real-time transcription
 - 🎯 **Easy to Use**: Simple batch files for quick startup
+- 🖥️ **Cross-platform**: Works on Windows, macOS, and Linux
 
 - 🎤 **التعرف على الكلام في الوقت الفعلي**: تحويل الكلام إلى نص باستخدام Whisper
 - 🌍 **دعم متعدد اللغات**: يكتشف اللغة تلقائياً وترجم للعربية
@@ -19,24 +25,19 @@ A powerful Python tool for real-time speech transcription and translation to Ara
 - ⚡ **معالجة سريعة**: يستخدم faster-whisper محسن للسرعة
 - 🔄 **وضع البث المباشر**: تحويل مستمر في الوقت الفعلي
 - 🎯 **سهل الاستخدام**: ملفات batch بسيطة للبدء السريع
+- 🖥️ **متعدد المنصات**: يعمل على Windows و macOS و Linux
 
-## Installation | التثبيت
+## 🚀 Quick Start | البدء السريع
 
-### Prerequisites | المتطلبات
+### Windows (Recommended) | Windows (مستحسن)
 
-- Python 3.8 or higher
-- Windows 10/11
-- Microphone access
-
-### Quick Setup | الإعداد السريع
-
-1. **Clone or download this repository**
+1. **Download and extract the project**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/tarekabuozaid/speech-transcriber-ar.git
    cd speech-transcriber-ar
    ```
 
-2. **Run the setup (Windows PowerShell)**
+2. **Run setup script**
    ```powershell
    # Create virtual environment
    python -m venv .venv
@@ -48,67 +49,68 @@ A powerful Python tool for real-time speech transcription and translation to Ara
    pip install -r requirements.txt
    ```
 
-3. **Set environment variable (optional, for faster processing)**
-   ```powershell
-   setx WHISPER_MODEL "base"
-   ```
+3. **Start using (Double-click)**
+   - **Regular transcription**: Double-click `run_transcriber.bat`
+   - **Real-time streaming**: Double-click `run_stream.bat`
 
-## Usage | الاستخدام
+### Linux/macOS | Linux/macOS
 
-### Method 1: Batch Files (Recommended) | الطريقة الأولى: ملفات Batch (مستحسن)
+```bash
+# Clone repository
+git clone https://github.com/tarekabuozaid/speech-transcriber-ar.git
+cd speech-transcriber-ar
 
-**For regular transcription:**
-- Double-click `run_transcriber.bat`
-- Speak into your microphone
-- Press Enter to stop recording
-- Check output files: `output_original.txt`, `output_ar.txt`, `output.srt`, `output.csv`
+# Create virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
 
-**For real-time streaming:**
-- Double-click `run_stream.bat`
-- Speak continuously
-- Press Ctrl+C to stop
-- Check output files: `stream_original.txt`, `stream_ar.txt`
+# Install dependencies
+pip install -r requirements.txt
 
-### Method 2: Command Line | الطريقة الثانية: سطر الأوامر
-
-```powershell
-# Activate virtual environment
-.\.venv\Scripts\Activate.ps1
-
-# Regular transcription
-python transcribe_translate.py
-
-# Real-time streaming
-python stream_transcribe.py
+# Run
+python transcribe_translate.py        # Regular mode
+python stream_transcribe.py          # Streaming mode
 ```
 
-## Output Files | ملفات المخرجات
+## 📖 Usage Examples | أمثلة الاستخدام
 
-### Regular Mode | الوضع العادي
-- `output_original.txt` - Original transcribed text
-- `output_ar.txt` - Arabic translation
-- `output.srt` - Subtitle format
-- `output.csv` - Structured data
+### Regular Transcription | الترجمة العادية
 
-### Streaming Mode | وضع البث المباشر
-- `stream_original.txt` - Continuous original text
-- `stream_ar.txt` - Continuous Arabic translation
+```python
+# Run the main script
+python transcribe_translate.py
 
-## Configuration | التكوين
+# Output files created:
+# - output_original.txt  (Original text)
+# - output_ar.txt       (Arabic translation)
+# - output.srt          (Subtitle format)
+# - output.csv          (Structured data)
+```
+
+### Real-time Streaming | البث المباشر
+
+```python
+# Run streaming script
+python stream_transcribe.py
+
+# Continuous output:
+# [12:34:56] ORIGINAL  ->  Hello, how are you?
+# [12:34:56] ARABIC    ->  مرحبا، كيف حالك؟
+```
+
+## ⚙️ Configuration | التكوين
 
 ### Whisper Models | نماذج Whisper
 
-You can change the Whisper model by setting the environment variable:
-
-```powershell
+```bash
 # For faster processing (lower accuracy)
-setx WHISPER_MODEL "base"
+export WHISPER_MODEL="base"
 
 # For better accuracy (slower processing)
-setx WHISPER_MODEL "small"
+export WHISPER_MODEL="small"
 
 # For best accuracy (slowest processing)
-setx WHISPER_MODEL "medium"
+export WHISPER_MODEL="medium"
 ```
 
 Available models: `tiny`, `base`, `small`, `medium`, `large`
@@ -116,19 +118,46 @@ Available models: `tiny`, `base`, `small`, `medium`, `large`
 ### Audio Settings | إعدادات الصوت
 
 The tool automatically uses:
-- Sample rate: 16kHz (optimal for Whisper)
-- Channels: Mono
-- Format: 32-bit float
+- **Sample rate**: 16kHz (optimal for Whisper)
+- **Channels**: Mono
+- **Format**: 32-bit float
 
-## Troubleshooting | استكشاف الأخطاء وإصلاحها
+## 📁 Project Structure | هيكل المشروع
+
+```
+speech-transcriber-ar/
+├── transcribe_translate.py    # Main transcription script
+├── stream_transcribe.py       # Real-time streaming script
+├── requirements.txt           # Python dependencies
+├── run_transcriber.bat        # Windows batch file (regular)
+├── run_stream.bat            # Windows batch file (streaming)
+├── README.md                 # This file
+├── .gitignore               # Git ignore rules
+└── .github/
+    └── workflows/
+        └── lint.yml         # GitHub Actions CI
+```
+
+## 🔧 Dependencies | التبعيات
+
+- **faster-whisper**: Optimized Whisper implementation
+- **sounddevice**: Audio recording
+- **soundfile**: Audio file handling
+- **deep-translator**: Google Translate integration
+- **pandas**: Data handling
+- **numpy**: Numerical operations
+
+## 🐛 Troubleshooting | استكشاف الأخطاء وإصلاحها
 
 ### Common Issues | المشاكل الشائعة
 
 **No audio detected:**
-- Check microphone permissions
-- Ensure microphone is not muted
-- Try speaking louder and closer to the microphone
-- Run `python -c "import sounddevice as sd; print(sd.query_devices())"` to list audio devices
+```bash
+# Check microphone permissions
+# Ensure microphone is not muted
+# Try speaking louder and closer to the microphone
+python -c "import sounddevice as sd; print(sd.query_devices())"
+```
 
 **Translation errors:**
 - Ensure internet connection (Google Translate requires internet)
@@ -139,43 +168,79 @@ The tool automatically uses:
 - Close other applications to free up CPU resources
 
 **Module not found errors:**
-- Make sure virtual environment is activated: `.\.venv\Scripts\Activate.ps1`
-- Reinstall dependencies: `pip install -r requirements.txt`
+```bash
+# Make sure virtual environment is activated
+source .venv/bin/activate  # Linux/macOS
+.\.venv\Scripts\Activate.ps1  # Windows
 
-### Audio Device Issues | مشاكل أجهزة الصوت
+# Reinstall dependencies
+pip install -r requirements.txt
+```
 
-If you have multiple audio devices, you can specify which one to use by modifying the scripts or using the device selection in the console output.
+## 📊 Performance | الأداء
 
-## Technical Details | التفاصيل التقنية
+| Model | Speed | Accuracy | Memory | Use Case |
+|-------|-------|----------|--------|----------|
+| `tiny` | ⚡⚡⚡ | ⭐⭐ | 1GB | Quick testing |
+| `base` | ⚡⚡ | ⭐⭐⭐ | 1GB | **Recommended** |
+| `small` | ⚡ | ⭐⭐⭐⭐ | 2GB | Better accuracy |
+| `medium` | 🐌 | ⭐⭐⭐⭐⭐ | 5GB | Best quality |
 
-### Dependencies | التبعيات
-- `faster-whisper`: Optimized Whisper implementation
-- `sounddevice`: Audio recording
-- `soundfile`: Audio file handling
-- `deep-translator`: Google Translate integration
-- `pandas`: Data handling
-- `numpy`: Numerical operations
+## 🤝 Contributing | المساهمة
 
-### Performance | الأداء
-- **Base model**: ~2-3x faster than original Whisper
-- **Memory usage**: ~1GB RAM for base model
-- **CPU usage**: Optimized for CPU-only processing
-- **Accuracy**: Comparable to original Whisper models
+We welcome contributions! Please feel free to submit issues, feature requests, or pull requests.
 
-## License | الترخيص
+نرحب بالمساهمات! لا تتردد في إرسال المشاكل أو طلبات الميزات أو طلبات السحب.
 
-This project is for personal and commercial use. Please respect OpenAI's Whisper model license and Google's Terms of Service for translation services.
+### Development Setup | إعداد التطوير
 
-هذا المشروع للاستخدام الشخصي والتجاري. يرجى احترام ترخيص نموذج Whisper من OpenAI وشروط خدمة Google لخدمات الترجمة.
+```bash
+# Fork and clone the repository
+git clone https://github.com/YOUR_USERNAME/speech-transcriber-ar.git
+cd speech-transcriber-ar
 
-## Contributing | المساهمة
+# Create virtual environment
+python -m venv .venv
+source .venv/bin/activate  # Linux/macOS
+# or
+.\.venv\Scripts\Activate.ps1  # Windows
 
-Feel free to submit issues, feature requests, or pull requests to improve this tool.
+# Install development dependencies
+pip install -r requirements.txt
+pip install flake8 black pytest
 
-لا تتردد في إرسال المشاكل أو طلبات الميزات أو طلبات السحب لتحسين هذه الأداة.
+# Run tests
+flake8 .
+black --check .
+```
 
-## Support | الدعم
+## 📄 License | الترخيص
 
-For issues or questions, please check the troubleshooting section above or create an issue in the repository.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-للمشاكل أو الأسئلة، يرجى مراجعة قسم استكشاف الأخطاء أعلاه أو إنشاء مشكلة في المستودع.
+هذا المشروع مرخص تحت رخصة MIT - راجع ملف [LICENSE](LICENSE) للتفاصيل.
+
+## 🙏 Acknowledgments | شكر وتقدير
+
+- [OpenAI Whisper](https://github.com/openai/whisper) for the amazing speech recognition model
+- [faster-whisper](https://github.com/guillaumekln/faster-whisper) for the optimized implementation
+- [Google Translate](https://translate.google.com) for translation services
+- [deep-translator](https://github.com/nidhaloff/deep-translator) for the Python translation library
+
+## 📞 Support | الدعم
+
+- 🐛 **Bug Reports**: [GitHub Issues](https://github.com/tarekabuozaid/speech-transcriber-ar/issues)
+- 💡 **Feature Requests**: [GitHub Discussions](https://github.com/tarekabuozaid/speech-transcriber-ar/discussions)
+- 📧 **Contact**: [tarekabuozaid@github.com](mailto:tarekabuozaid@github.com)
+
+---
+
+<div align="center">
+
+**⭐ If you find this project helpful, please give it a star! ⭐**
+
+**⭐ إذا وجدت هذا المشروع مفيداً، يرجى إعطاؤه نجمة! ⭐**
+
+Made with ❤️ by [Tarek Abu Ozaid](https://github.com/tarekabuozaid)
+
+</div>
